@@ -247,3 +247,16 @@ footer a {
 footer a:hover {
   text-decoration: underline;
 }
+
+
+/* ヘッダーの左右paddingで画面幅をはみ出さないように（indexと同じ計算方式） */
+header {
+  box-sizing: border-box;
+}
+
+/* === 縦長デバイス（スマホ・縦向きタブレット）はカードを1列に（indexと同じ条件） === */
+@media (max-width: 768px), (orientation: portrait) and (max-width: 1024px) {
+  .live-list {
+    grid-template-columns: 1fr;
+  }
+}
