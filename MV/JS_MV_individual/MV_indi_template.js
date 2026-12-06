@@ -127,23 +127,33 @@ window.saveInstantComment = function (text) {
      バブル描画
   ============================= */
   function renderBubbles(texts, instantList) {
+    // スマホ・タブレットではCSSで縦並びにするので位置計算しない（CSSと同じ768px）
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+    // スライドショー（横長）の周りを楕円状に回す
+    const slideshow = document.getElementById("mvSlideshow");
     const centerX = wrapper.offsetWidth / 2;
     const centerY = wrapper.offsetHeight / 2;
+    const radiusX = slideshow ? slideshow.offsetWidth / 2 : baseRadius;
+    const radiusY = slideshow ? slideshow.offsetHeight / 2 : baseRadius;
 
     bubbles.forEach((bubble, index) => {
       const text = texts[index];
       if (!text) return;
 
-      const angle = startAngle + index * angleGap;
-      const radius = baseRadius + index * radiusGap;
-
-      const x = centerX + Math.cos(angle) * radius;
-      const y = centerY + Math.sin(angle) * radius;
-
       bubble.textContent = "🎧 " + text;
-      bubble.style.left = `${x}px`;
-      bubble.style.top = `${y}px`;
-      bubble.style.zIndex = bubbles.length - index;
+
+      if (isMobile) {
+        bubble.style.left = "";
+        bubble.style.top = "";
+      } else {
+        const angle = startAngle + index * angleGap;
+        const x = centerX + Math.cos(angle) * (radiusX + index * radiusGap);
+        const y = centerY + Math.sin(angle) * (radiusY + index * radiusGap);
+        bubble.style.left = `${x}px`;
+        bubble.style.top = `${y}px`;
+      }
+      bubble.style.zIndex = bubbles.length - index + 1;
 
       // 即時コメント判定
       bubble.dataset.instant = instantList.includes(text);
@@ -187,3 +197,69 @@ window.saveInstantComment = function (text) {
 //     });
 //   }
 // });
+
+
+
+/* =============================
+   MV切り抜きスライドショー
+   - HTMLの #mvSlideshow の data-dir / data-prefix / data-ext を見て
+     prefix1, prefix2, ... を順に読み込む（見つからない番号で終了）
+   - 枚数は固定しない。5秒ごとにフェードで切り替え
+============================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.getElementById("mvSlideshow");
+  if (!box) return;
+
+  const dir = box.dataset.dir || "";
+  const prefix = box.dataset.prefix || "";
+  const exts = (box.dataset.ext || "jpg").split(",").map(e => e.trim()).filter(Boolean);
+  const INTERVAL = 5000; // 1枚5秒
+  const MAX_IMAGES = 100; // 念のための上限
+
+  const placeholder = box.querySelector(".is-placeholder");
+  const slides = [];
+  let current = 0;
+  let timer = null;
+
+  // n番目の画像を拡張子を順に試して読み込む（見つからなければ null）
+  function loadImage(n, extIndex = 0) {
+    return new Promise(resolve => {
+      if (extIndex >= exts.length) return resolve(null);
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(loadImage(n, extIndex + 1));
+      img.src = `${dir}${prefix}${n}.${exts[extIndex]}`;
+    });
+  }
+
+  function show(index) {
+    slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+    current = index;
+  }
+
+  function start() {
+    if (timer || slides.length < 2) return;
+    timer = setInterval(() => show((current + 1) % slides.length), INTERVAL);
+  }
+
+  async function init() {
+    for (let n = 1; n <= MAX_IMAGES; n++) {
+      const img = await loadImage(n);
+      if (!img) break;
+
+      img.className = "mv-slide";
+      img.alt = `MVの切り抜き ${n}`;
+      box.appendChild(img);
+      slides.push(img);
+
+      if (slides.length === 1) {
+        // 1枚目が読めたら仮画像と入れ替え
+        if (placeholder) placeholder.remove();
+        show(0);
+      }
+      if (slides.length === 2) start();
+    }
+  }
+
+  init();
+});

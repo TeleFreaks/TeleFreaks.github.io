@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>サマードッグ｜MV｜テレフリ｜Tele</title>
+        <link rel="stylesheet" href="../CSS_MV_individual/TeleFreaks_MV_Summerdog.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <header>
+             <div class="header-top">
+                  <div class="header-left">
+                    <a href="../../index.html" class="logo-link">
+                      <img src="../../images/テレフリ_ロゴ.jpg" alt="テレフリロゴ" class="logo">
+                    </a>
+
+                    <a href="../../index.html">
+                      <h1 class="header-title">Tele Freaks<br>~テレフリ~</h1>
+                    </a>
+                  </div>
+
+                <button class="hamburger" id="js-hamburger">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </button>
+              </div>
+            <script>
+                document.addEventListener("DOMContentLoaded", () => {
+                const hamburger = document.getElementById("js-hamburger");
+                const nav = document.getElementById("js-nav");
+
+                hamburger.addEventListener("click", () => {
+                nav.classList.toggle("is-open");
+                hamburger.classList.toggle("is-open");
+                });
+                });
+            </script>
+
+
+            <nav class="nav" id="js-nav">
+                <ul class="global-nav">
+                    <li><a href="../../SONGS/TeleFreaks_SONGS.html">SONGS</a></li>
+                    <li><a href="../TeleFreaks_MV.html">MV</a></li>
+                    <li><a href="../../SCHEDULE/TeleFreaks_Schedule.html">SCHEDULE</a></li>
+                    <li><a href="../../REPORTS/TeleFreaks_REPORTS.html">REPORTS</a></li>
+                    <li><a href="../../COMMENTS/TeleFreaks_COMMENTS.html">COMMENTS</a></li>
+                </ul>
+            </nav>
+        </header>
+        <section class="mv-page">
+          <h1 class="mv-title">サマードッグ</h1>
+
+            <div class="album-wrapper">
+              <!--
+                MVの切り抜きスライドショー（5秒ごとに切り替え）
+                data-dir    : 画像フォルダ（images/MV/ の中にMVごとのフォルダを作る）
+                data-prefix : ファイル名の前半。prefix1, prefix2, ... の連番で置く
+                data-ext    : 拡張子。"jpg" / "png" / "jpg,png"（両方試す）など
+                枚数は固定しない：1から順に読み込み、見つからない番号で止まる
+                1枚もないときは下の NoImage.png が表示される
+              -->
+              <div class="mv-slideshow" id="mvSlideshow"
+                   data-dir="../../images/MV/Summerdog/"
+                   data-prefix="summerdog"
+                   data-ext="jpg">
+                <img src="../../images/NoImage.png" class="mv-slide is-active is-placeholder" alt="MVの切り抜き（準備中）">
+              </div>
+
+              <div class="comment-bubble">🎧 イントロが最高</div>
+              <div class="comment-bubble">🎸 ギターの音が好き</div>
+              <div class="comment-bubble">🥁 サビの爆発力</div>
+            </div>
+
+
+        <!-- <div class="lyrics-container" id="lyrics">
+            <div class="lyrics-toggle" id="lyricsToggle">▼ 歌詞を表示</div>
+              <div class="lyrics-content">
+                <p>ここに歌詞を入れます。</p>
+              </div>
+        </div> -->
+
+        <div class="song-note">
+            <h2>Tips</h2>
+            <p>ここにMVについての解説を入れる</p>
+        </div>
+
+        <!-- YouTubeへのリンクカード（href をMVのURLに変更） -->
+        <a class="youtube-card" href="https://www.youtube.com/watch?v=ckVjv2B55r8" target="_blank" rel="noopener noreferrer">
+          <span class="youtube-icon" aria-hidden="true">▶</span>
+          <span class="youtube-text">
+            <span class="youtube-label">YouTubeで見る</span>
+            <span class="youtube-sub">サマードッグ</span>
+          </span>
+          <span class="youtube-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="comment-input-area">
+          <h2 class="comment-title">このMVについてひとこと</h2>
+
+          <textarea
+            id="instantCommentInput"
+            placeholder="[好きなポイントを教えて]　[お名前]
+                        ※注意事項等はCOMMENTSのページで確認してください。"
+            rows="3"></textarea>
+
+          <button type="button" id="sendInstantComment">
+            コメントを送る
+          </button>
+
+          <p class="comment-thanks" id="commentThanks">
+            ありがとう！コメントを表示しました。
+          </p>
+        </div>
+
+            <script src="../JS_MV_individual/TeleFreaks_MV_Summerdog.js"></script>
+        </section>
+    </body>
+    <footer>
+        <p>©テレフリ</p>
+          <p>
+            <a href="mailto:TeleFreaks.kitr@gmail.com"><img src="../../images/e-mail_icon.png" alt="e-mailのアイコン" class="email_icon">メールで連絡</a>
+          </p>
+          <p>
+            <a href="https://x.com/TeIeFreaks" target="_blank" rel="noopener noreferrer">
+              <img src="../../images/twitter_icon.png" alt="ツイッターアイコン" class="twitter_icon">
+              Twitter
+            </a>
+          </p>
+    </footer>
+</html>

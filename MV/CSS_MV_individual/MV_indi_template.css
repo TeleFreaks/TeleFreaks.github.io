@@ -1,6 +1,13 @@
 @charset "utf-8";
 
 
+/* indexと同じく、幅にpadding・borderを含めて計算する */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 a{
     color: inherit;
     text-decoration: none;
@@ -20,6 +27,7 @@ header{
     margin: 0 auto;
     position: relative;
     padding: 0 16px;
+    box-sizing: border-box; /* paddingで画面幅をはみ出さないように */
 }
 
 .header-top {
@@ -145,6 +153,38 @@ header a{
 .album-wrapper {
   position: relative;
   text-align: center;
+  overflow-x: clip; /* 吹き出しで横スクロールが出ないように */
+  padding: 24px 0;
+}
+
+/* MV切り抜きスライドショー */
+.mv-slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.mv-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.mv-slide.is-active {
+  opacity: 1;
+}
+
+.mv-slide.is-placeholder {
+  object-fit: contain;
 }
 
 .album-img {
@@ -177,6 +217,62 @@ header a{
 .comment-bubble.show {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+}
+
+/* YouTubeリンクカード */
+.youtube-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 16px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.youtube-card:hover {
+  text-decoration: none;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.youtube-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ff0000;
+  color: #fff;
+  font-size: 18px;
+}
+
+.youtube-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex: 1;
+}
+
+.youtube-label {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.youtube-sub {
+  font-size: 14px;
+  color: #666;
+}
+
+.youtube-arrow {
+  color: #999;
+  font-size: 20px;
 }
 
 .comment-input-area {
@@ -313,9 +409,19 @@ footer a:hover {
   text-decoration: underline;
 }
 
-@media (max-width: 600px) {
-  body{
-    width: 100%;
-    max-width: 390px;
+/* スマホ・タブレット：吹き出しはスライドショーの下に並べる（JS側も同じ768pxで切り替え） */
+@media (max-width: 768px) {
+  .mv-slideshow {
+    max-width: 100%;
+  }
+
+  .comment-bubble,
+  .comment-bubble.show {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 8px auto;
+    transform: none;
+    opacity: 1;
   }
 }
