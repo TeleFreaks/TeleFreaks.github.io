@@ -136,7 +136,7 @@ header a{
     grid-gap: 24px;
     width: 100%;
     max-width:  1200px;
-    margin: 5px;
+    margin: 5px auto;
     padding: 0 16px;
 }
 
@@ -531,6 +531,8 @@ header a{
 /*フッター*/
 footer {
     display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
   padding: 20px;
   font-size: 14px;
@@ -554,4 +556,58 @@ footer a {
 
 footer a:hover {
   text-decoration: underline;
+}
+
+
+/* === 縦長デバイス（スマホ・縦向きタブレット）は全て1列 === */
+@media (max-width: 768px), (orientation: portrait) and (max-width: 1024px) {
+
+  /* テレフリとは / Teleとは / CONTENTS を縦に並べる */
+  .main {
+    grid-template-columns: 1fr;
+    margin: 5px auto;
+  }
+  .home-announce,
+  .box1,
+  .box2,
+  .box3 {
+    grid-column: 1 / -1;
+  }
+
+  /* CONTENTS内のカードも1列に */
+  .contents-grids {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  .songs,
+  .MV,
+  .schedule,
+  .reports,
+  .comments {
+    grid-column: auto;
+    grid-row: auto;
+    /* 正方形に近い形で表示（SONGS/MVの背景画像を見せるため） */
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  /* 中身が多いときはカード内でスクロール */
+  .schedule,
+  .reports,
+  .comments {
+    max-height: none;
+    overflow-y: auto;
+    padding: 1.5rem;
+  }
+  /* リンク範囲と背景画像をカード全体に広げる */
+  .card-link {
+    height: 100%;
+  }
+
+  /* カードを大きく取るためCONTENTSの余白を少し詰める */
+  .box3 {
+    padding: 2rem 1.5rem;
+  }
 }
